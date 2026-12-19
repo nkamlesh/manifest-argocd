@@ -1,0 +1,17 @@
+# Tells Prometheus to scrape the example-app Service. The "release" label must match the Helm release name
+# (kube-prometheus-stack), because the chart only picks up ServiceMonitors that carry it.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: example-app
+  namespace: demo-app
+  labels:
+    release: kube-prometheus-stack
+spec:
+  selector:
+    matchLabels:
+      app: example-app
+  endpoints:
+  - port: web
+    path: /metrics
+    interval: 15s
